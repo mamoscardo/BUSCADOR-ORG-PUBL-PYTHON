@@ -1,0 +1,232 @@
+[build-system]
+requires = ["setuptools>=75", "wheel"]
+build-backend = "setuptools.build_meta"
+
+# ============================================================================
+# PROYECTO
+# ============================================================================
+
+[project]
+name = "buscador-convocatorias"
+version = "0.1.0"
+
+description = "Buscador automático de convocatorias de empleo público"
+
+readme = "README.md"
+
+requires-python = ">=3.12"
+
+license = { text = "MIT" }
+
+authors = [
+    { name = "Miguel Moscardó" }
+]
+
+keywords = [
+    "boe",
+    "boja",
+    "bop",
+    "oposiciones",
+    "empleo-publico",
+    "discapacidad",
+    "excel"
+]
+
+classifiers = [
+
+    "Development Status :: 3 - Alpha",
+
+    "Programming Language :: Python :: 3",
+
+    "Programming Language :: Python :: 3.12",
+
+    "License :: OSI Approved :: MIT License",
+
+    "Operating System :: OS Independent",
+
+    "Topic :: Software Development",
+
+    "Topic :: Utilities"
+
+]
+
+dependencies = [
+
+    "requests>=2.32",
+
+    "beautifulsoup4>=4.13",
+
+    "lxml>=5.3",
+
+    "openpyxl>=3.1",
+
+    "python-dateutil>=2.9",
+
+    "pypdf>=5.0",
+
+    "rapidfuzz>=3.11"
+
+]
+
+# ============================================================================
+# URLS
+# ============================================================================
+
+[project.urls]
+
+Homepage = "https://github.com/"
+
+Documentation = "https://github.com/"
+
+Repository = "https://github.com/"
+
+Issues = "https://github.com/"
+
+# ============================================================================
+# SETUPTOOLS
+# ============================================================================
+
+[tool.setuptools]
+
+include-package-data = true
+
+# ============================================================================
+
+[tool.setuptools.packages.find]
+
+include = ["buscador*"]
+
+# ============================================================================
+# BLACK
+# ============================================================================
+
+[tool.black]
+
+line-length = 88
+
+target-version = ["py312"]
+
+skip-string-normalization = false
+
+# ============================================================================
+# RUFF
+# ============================================================================
+
+[tool.ruff]
+
+line-length = 88
+
+target-version = "py312"
+
+exclude = [
+
+    ".git",
+
+    ".venv",
+
+    "__pycache__",
+
+    "build",
+
+    "dist"
+
+]
+
+# ============================================================================
+
+[tool.ruff.lint]
+
+select = [
+
+    "E",
+
+    "F",
+
+    "W",
+
+    "I",
+
+    "N",
+
+    "UP",
+
+    "B"
+
+]
+
+ignore = [
+
+]
+
+# ============================================================================
+# MYPY
+# ============================================================================
+
+[tool.mypy]
+
+python_version = "3.12"
+
+strict = true
+
+warn_unused_configs = true
+
+warn_return_any = true
+
+warn_unused_ignores = true
+
+show_error_codes = true
+
+pretty = true
+
+# ============================================================================
+# PYTEST
+# ============================================================================
+
+[tool.pytest.ini_options]
+
+pythonpath = [
+    "."
+]
+
+testpaths = [
+
+    "tests"
+
+]
+
+addopts = [
+
+    "-ra",
+
+    "--strict-markers",
+
+    "--tb=short"
+
+]
+
+# ============================================================================
+# COVERAGE
+# ============================================================================
+
+[tool.coverage.run]
+
+source = [
+
+    "buscador"
+
+]
+
+omit = [
+
+    "tests/*"
+
+]
+
+# ============================================================================
+
+[tool.coverage.report]
+
+show_missing = true
+
+skip_covered = true
+
